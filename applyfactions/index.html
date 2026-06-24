@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black Death — تقديم الفاكشنات</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Cinzel:wght@400;600;800;900&family=Russo+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- مؤشر الماوس الأسطوري -->
+    <div class="cursor-ring" id="cursorRing"></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-aura" id="cursorAura"></div>
+
+    <!-- الخلفية السينمائية -->
+    <div class="cinematic-bg">
+        <canvas id="embers"></canvas>
+        <div class="fog fog-1"></div>
+        <div class="fog fog-2"></div>
+        <div class="vignette"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- شاشة التحميل (تختفي تلقائياً بعد 2.2 ثانية) -->
+    <div class="loader" id="loader">
+        <div class="loader-mark">
+            <div class="loader-skull">
+                <i class="fas fa-skull"></i>
+            </div>
+            <div class="loader-bar">
+                <div class="loader-fill" id="loaderFill"></div>
+            </div>
+            <div class="loader-text">BLACK DEATH</div>
+        </div>
+    </div>
+
+    <!-- الهيدر -->
+    <header class="site-header">
+        <div class="container">
+            <div class="logo">
+                <div class="logo-emblem">
+                    <i class="fas fa-skull"></i>
+                    <span class="logo-ring"></span>
+                </div>
+                <div class="logo-text">
+                    <h1>Black Death</h1>
+                    <span class="logo-sub">MTA · RP</span>
+                </div>
+            </div>
+
+            <nav class="nav-links">
+                <a href="#factions" class="nav-link active">
+                    <i class="fas fa-shield-halved"></i>
+                    <span>الفاكشنات</span>
+                </a>
+                <a href="#" class="nav-link" id="globalRulesBtn">
+                    <i class="fas fa-scroll"></i>
+                    <span>القوانين</span>
+                </a>
+                <a href="https://discord.gg/83gHRxwkVc" target="_blank" class="nav-link discord">
+                    <i class="fab fa-discord"></i>
+                    <span>الديسكورد</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- البانر الرئيسي — جبار على لون اللوجو -->
+    <section class="banner">
+        <div class="banner-flames">
+            <div class="flame flame-1"></div>
+            <div class="flame flame-2"></div>
+            <div class="flame flame-3"></div>
+            <div class="flame flame-4"></div>
+        </div>
+
+        <div class="banner-content">
+            <div class="banner-tag">
+                <span class="banner-dot"></span>
+                <span>سيرفر MTA RP — منذ 2019</span>
+            </div>
+
+            <div class="banner-logo-wrap">
+                <div class="banner-logo-glow"></div>
+                <img src="logo.png" alt="Black Death" class="banner-logo"
+                     onerror="this.outerHTML='<div class=\'banner-logo-fallback\'><i class=\'fas fa-skull\'></i><div class=\'fallback-text\'>BLACK<br>DEATH</div></div>'">
+            </div>
+
+            <h1 class="banner-title">
+                <span class="title-stroke">BLACK</span>
+                <span class="title-fire">DEATH</span>
+            </h1>
+
+            <p class="banner-subtitle">
+                إمبراطورية الظلام · حيث يولد الأبطال ويموت الجبناء
+            </p>
+
+            <div class="banner-actions">
+                <a href="#factions" class="banner-btn primary">
+                    <span>ابدأ التقديم</span>
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+                <button class="banner-btn ghost" id="bannerRulesBtn">
+                    <i class="fas fa-scroll"></i>
+                    <span>القوانين</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="banner-stats">
+            <div class="bstat">
+                <span class="bstat-num" data-target="2847">0</span>
+                <span class="bstat-label">عضو فعّال</span>
+            </div>
+            <div class="bstat-divider"></div>
+            <div class="bstat">
+                <span class="bstat-num" data-target="12">0</span>
+                <span class="bstat-label">فاكشن متاح</span>
+            </div>
+            <div class="bstat-divider"></div>
+            <div class="bstat">
+                <span class="bstat-num" data-target="98">0</span>
+                <span class="bstat-label">% نسبة القبول</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- القسم الرئيسي -->
+    <main>
+        <div class="container">
+
+            <!-- قسم الفاكشنات -->
+            <section class="factions-section" id="factions">
+                <div class="section-head">
+                    <div class="section-tag">— الفصل الأول —</div>
+                    <h2 class="section-title">اختر <span>فاكشنك</span></h2>
+                    <p class="section-sub">كل فاكشن له قوانينه ومتطلباته. اقرأها قبل التقديم.</p>
+                </div>
+
+                <div class="factions-grid" id="factionsGrid">
+                    <!-- تُملأ ديناميكياً -->
+                </div>
+            </section>
+
+            <!-- نموذج التقديم -->
+            <section class="apply-section" id="applySection">
+                <button class="close-apply" id="closeApply" aria-label="إغلاق">
+                    <i class="fas fa-times"></i>
+                </button>
+
+                <div class="apply-header">
+                    <div class="apply-emblem" id="applyEmblem">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <div class="apply-title">
+                        <span class="apply-eyebrow">نموذج التقديم الرسمي</span>
+                        <h3>التقديم لفاكشن: <span id="selectedFactionName">—</span></h3>
+                        <p>املأ النموذج بدقة. أي معلومة خاطئة تعرض طلبك للرفض.</p>
+                    </div>
+                </div>
+
+                <form id="applyForm" class="apply-form" novalidate>
+                    <div id="formFields"></div>
+
+                    <div class="form-group">
+                        <label for="discordId">
+                            <i class="fab fa-discord"></i>
+                            معرف الديسكورد الخاص بك
+                            <span class="required">*</span>
+                        </label>
+                        <input type="text" id="discordId" name="discordId" placeholder="مثال: 123456789012345678" required>
+                        <small>معرف رقمي وليس اسم المستخدم. تجده في إعدادات Discord → المظهر المتقدم.</small>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="agreeRules" required>
+                            <span class="checkmark-box"><i class="fas fa-check"></i></span>
+                            <span class="checkmark-text">
+                                أتعهد بالالتزام بجميع <a href="#" id="inlineRulesLink">قوانين الفاكشن</a> وقوانين السيرفر العامة.
+                            </span>
+                        </label>
+                    </div>
+
+                    <input type="hidden" id="deviceInfo" name="deviceInfo">
+                    <input type="hidden" id="browserInfo" name="browserInfo">
+                    <input type="hidden" id="osInfo" name="osInfo">
+                    <input type="hidden" id="submissionDate" name="submissionDate">
+                    <input type="hidden" id="submissionTime" name="submissionTime">
+
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <span class="btn-bg"></span>
+                        <span class="btn-content">
+                            <i class="fas fa-paper-plane"></i>
+                            <span>إرسال التقديم</span>
+                            <i class="fas fa-arrow-left btn-arrow"></i>
+                        </span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- رسالة النتيجة -->
+            <div class="result-message" id="resultMessage" aria-live="polite"></div>
+
+        </div>
+    </main>
+
+    <!-- الفوتر -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="logo small">
+                        <div class="logo-emblem">
+                            <i class="fas fa-skull"></i>
+                        </div>
+                        <div class="logo-text">
+                            <h1>Black Death</h1>
+                            <span class="logo-sub">MTA · RP</span>
+                        </div>
+                    </div>
+                    <p>سيرفر MTA Role Play عربي بطابع سينمائي داكن. انضم إلى مجتمعنا واصنع قصتك.</p>
+                </div>
+
+                <div class="footer-cols">
+                    <div class="footer-col">
+                        <h4>تواصل</h4>
+                        <a href="https://discord.gg/83gHRxwkVc" target="_blank">
+                            <i class="fab fa-discord"></i> سيرفر الديسكورد
+                        </a>
+                        <a href="#" id="footerRulesBtn">
+                            <i class="fas fa-scroll"></i> قوانين السيرفر
+                        </a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>الإدارة</h4>
+                        <div class="owners">
+                            <span><strong>أوكا - الباشا</strong> · الأونر</span>
+                            <span><strong>ابو محمد (عدي)</strong> · مسؤول الفاكشنات</span>
+                            <span><strong>ابوزيد</strong> · مسؤول الإدارة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Black Death MTA RP. جميع الحقوق محفوظة.</p>
+                <p class="footer-made">صُنع بشغف للعبة MTA Role Play</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- نافذة القوانين -->
+    <div class="rules-modal" id="rulesModal" aria-hidden="true">
+        <div class="rules-backdrop" id="rulesBackdrop"></div>
+        <div class="rules-panel" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+            <button class="rules-close" id="rulesClose" aria-label="إغلاق">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="rules-head">
+                <div class="rules-icon" id="rulesIcon">
+                    <i class="fas fa-scroll"></i>
+                </div>
+                <div class="rules-titles">
+                    <span class="rules-eyebrow">ميثاق الفاكشن</span>
+                    <h3 id="rulesTitle">قوانين الفاكشن</h3>
+                    <p id="rulesSubtitle">اقرأ بعناية قبل التقديم</p>
+                </div>
+            </div>
+
+            <div class="rules-body" id="rulesBody">
+                <!-- تُملأ من rules.js -->
+            </div>
+
+            <div class="rules-foot">
+                <button class="rules-ack" id="rulesAck">
+                    <span>فهمت القوانين وأوافق</span>
+                    <i class="fas fa-check-double"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- زر القوانين العائم -->
+    <button class="floating-rules" id="floatingRules" aria-label="القوانين">
+        <span class="fr-pulse"></span>
+        <i class="fas fa-scroll"></i>
+        <span>القوانين</span>
+    </button>
+
+    <!-- الإشعارات -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/factions.js"></script>
+    <script src="js/security.js"></script>
+    <script src="js/webhook.js"></script>
+    <script src="js/rules.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
